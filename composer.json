@@ -1,12 +1,15 @@
 {
     "name": "am/document-validation",
     "type": "project",
+    "require": {
+        "php": "^8.4"
+    },
     "require-dev": {
         "phpunit/phpunit": "~13.5.4"
     },
     "autoload": {
         "psr-4": {
-            "Am\\DocumentValidation\\": "src/"
+            "DocumentValidation\\": "src/"
         }
     },
     "authors": [
@@ -15,6 +18,5 @@
             "email": "adrian.miulescu.dev@gmail.com"
         }
     ],
-    "minimum-stability": "stable",
-    "require": {}
+    "minimum-stability": "stable"
 }
