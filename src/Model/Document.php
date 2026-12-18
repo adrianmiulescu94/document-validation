@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace DocumentValidation\Model;
 
+use InvalidArgumentException;
+
 final readonly class Document
 {
     public function __construct(
@@ -12,5 +14,12 @@ final readonly class Document
         public string $content,
         public array $metadata = [],
     ) {
+        if (trim($id) === '') {
+            throw new InvalidArgumentException('Document id must not be blank.');
+        }
+
+        if (trim($tenantId) === '') {
+            throw new InvalidArgumentException('Tenant id must not be blank.');
+        }
     }
 }

@@ -12,6 +12,15 @@
             "DocumentValidation\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "DocumentValidation\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "demo": "@php demo.php"
+    },
     "authors": [
         {
             "name": "Adrian Miulescu",

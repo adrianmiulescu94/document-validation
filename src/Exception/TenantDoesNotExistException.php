@@ -6,7 +6,7 @@ namespace DocumentValidation\Exception;
 
 use Exception;
 
-class TenantDoesNotExistException extends Exception
+final class TenantDoesNotExistException extends Exception
 {
     public static function withId(string $tenantId): self
     {
