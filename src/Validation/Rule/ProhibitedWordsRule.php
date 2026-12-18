@@ -35,7 +35,7 @@ final readonly class ProhibitedWordsRule implements ValidationRule
         }
 
         if (empty($prohibitedWordsFound)) {
-            return RuleResult::passed();
+            return RuleResult::pass();
         }
 
         return RuleResult::fail(sprintf('Content contains the following prohibited words: %s', implode(', ', $prohibitedWordsFound)));

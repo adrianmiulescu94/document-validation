@@ -16,7 +16,7 @@ final class ProhibitedWordsRuleTest extends TestCase
     #[DataProvider('contentWithoutTheWord')]
     public function testAcceptsContentWithoutTheProhibitedWord(string $word, string $content): void
     {
-        self::assertNull(new ProhibitedWordsRule($word)->validate($this->documentWith($content))->errorMessage);
+        self::assertNull(new ProhibitedWordsRule($word)->validate($this->documentWithContent($content))->errorMessage);
     }
 
     public static function contentWithoutTheWord(): iterable
@@ -27,9 +27,9 @@ final class ProhibitedWordsRuleTest extends TestCase
 
     public function testReportsEveryProhibitedWordFound(): void
     {
-        $errorMessageFound = new ProhibitedWordsRule('draft', 'secret', 'test')
-            ->validate($this->documentWith('Internal draft which contains a SECRET'))->errorMessage;
+        $errorMessage = new ProhibitedWordsRule('draft', 'secret', 'test')
+            ->validate($this->documentWithContent('Internal draft which contains a SECRET'))->errorMessage;
 
-        self::assertSame('Content contains the following prohibited words: draft, secret', $errorMessageFound);
+        self::assertSame('Content contains the following prohibited words: draft, secret', $errorMessage);
     }
 }

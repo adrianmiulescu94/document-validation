@@ -30,7 +30,7 @@ final class DocumentTest extends TestCase
 
     public function testAcceptsEmptyContentBecauseJudgingContentIsTheJobOfTheRules(): void
     {
-        $document = new Document('doc-1', 'acme', '');
+        $document = new Document('doc-1', 'tn1', '');
 
         self::assertSame('', $document->content);
         self::assertSame([], $document->metadata);

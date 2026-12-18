@@ -17,7 +17,7 @@ final readonly class RuleResult
         }
     }
 
-    public static function passed(): self
+    public static function pass(): self
     {
         return new self(true);
     }

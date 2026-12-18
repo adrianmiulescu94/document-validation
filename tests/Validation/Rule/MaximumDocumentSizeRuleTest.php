@@ -17,7 +17,9 @@ final class MaximumDocumentSizeRuleTest extends TestCase
     #[DataProvider('contentWithinLimit')]
     public function testAcceptsContentUpToAndIncludingTheLimit(string $content): void
     {
-        self::assertNull(new MaximumDocumentSizeRule(5)->validate($this->documentWith($content))->errorMessage);
+        self::assertNull(
+            new MaximumDocumentSizeRule(5)->validate($this->documentWithContent($content))->errorMessage
+        );
     }
 
     public static function contentWithinLimit(): iterable
@@ -29,7 +31,9 @@ final class MaximumDocumentSizeRuleTest extends TestCase
 
     public function testRejectsContentOverTheLimit(): void
     {
-        $errorMessage = new MaximumDocumentSizeRule(5)->validate($this->documentWith('123456'))->errorMessage;
+        $errorMessage = new MaximumDocumentSizeRule(5)
+            ->validate($this->documentWithContent('123456'))
+            ->errorMessage;
 
         self::assertSame('Document is 6 bytes. The maximum should be 5 bytes.', $errorMessage);
     }

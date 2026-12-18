@@ -35,7 +35,7 @@ final readonly class RequiredMetadataRule implements ValidationRule
         }
 
         if (empty($missingFields)) {
-            return RuleResult::passed();
+            return RuleResult::pass();
         }
 
         return RuleResult::fail(

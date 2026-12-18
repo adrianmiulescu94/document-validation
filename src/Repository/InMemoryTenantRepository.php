@@ -8,7 +8,7 @@ use DocumentValidation\Exception\TenantDoesNotExistException;
 use DocumentValidation\Model\Tenant;
 use LogicException;
 
-final class InMemoryTenantRepository implements TenantRepositoryInterface
+class InMemoryTenantRepository implements TenantRepositoryInterface
 {
     /** @var array<string, Tenant> */
     private array $tenantsById = [];

@@ -23,7 +23,7 @@ final readonly class MaximumDocumentSizeRule implements ValidationRule
         $bytes = strlen($document->content);
 
         if ($bytes <= $this->maxBytes) {
-            return RuleResult::passed();
+            return RuleResult::pass();
         }
 
         return RuleResult::fail(sprintf('Document is %d bytes. The maximum should be %d bytes.', $bytes, $this->maxBytes));
