@@ -10,9 +10,9 @@ final readonly class RuleResult
 {
     private function __construct(
         public bool $passed,
-        public ?string $message = null,
+        public ?string $errorMessage = null,
     ) {
-        if ($this->message !== null && trim($this->message) === '') {
+        if ($this->errorMessage !== null && trim($this->errorMessage) === '') {
             throw new InvalidArgumentException('Error message must not be blank.');
         }
     }
@@ -22,8 +22,8 @@ final readonly class RuleResult
         return new self(true);
     }
 
-    public static function fail(string $message): self
+    public static function fail(string $errorMessage): self
     {
-        return new self(false, $message);
+        return new self(false, $errorMessage);
     }
 }

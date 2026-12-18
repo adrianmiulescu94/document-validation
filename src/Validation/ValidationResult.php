@@ -4,22 +4,24 @@ declare(strict_types=1);
 
 namespace DocumentValidation\Validation;
 
-use InvalidArgumentException;
+use DocumentValidation\Validation\Rule\RuleResult;
 
 final readonly class ValidationResult
 {
     public bool $isValid;
     public array $errors;
 
-    public function __construct(Error ...$errors)
+    public function __construct(RuleResult ...$ruleResults)
     {
-        foreach ($errors as $error) {
-            if (trim($error) === '') {
-                throw new InvalidArgumentException('Error messages must not be blank.');
+        $errors = [];
+        foreach ($ruleResults as $ruleResult) {
+            if ($ruleResult->passed) {
+                continue;
             }
+            $errors[] = $ruleResult->errorMessage;
         }
 
         $this->errors = $errors;
-        $this->isValid = $this->errors === [];
+        $this->isValid = $errors === [];
     }
 }
