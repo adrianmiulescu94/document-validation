@@ -13,7 +13,6 @@ final readonly class Tenant
 
     public function __construct(
         public string $id,
-        public string $name,
         ValidationRule ...$validationRules,
     ) {
         $this->validationRules = $validationRules;

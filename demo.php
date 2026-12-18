@@ -7,6 +7,8 @@ use DocumentValidation\Model\Document;
 use DocumentValidation\Model\Tenant;
 use DocumentValidation\Repository\InMemoryTenantRepository;
 use DocumentValidation\Validation\Rule\MaximumDocumentSizeRule;
+use DocumentValidation\Validation\Rule\ProhibitedWordsRule;
+use DocumentValidation\Validation\Rule\RequiredMetadataRule;
 use DocumentValidation\Validation\DocumentValidator;
 
 require_once __DIR__ . '/vendor/autoload.php';
@@ -14,23 +16,31 @@ require_once __DIR__ . '/vendor/autoload.php';
 $tenantRepository = new InMemoryTenantRepository();
 
 $tenantRepository->add(new Tenant(
-    id: 'tn1',
-    name: 'Test Tenant 1',
-    validationRules: new MaximumDocumentSizeRule(5),
+    'tn1',
+    new MaximumDocumentSizeRule(10),
+    new RequiredMetadataRule('author'),
 ));
 
 $tenantRepository->add(new Tenant(
-    id: 'tn2',
-    name: 'Test Tenant 2',
-    validationRules: new MaximumDocumentSizeRule(1000),
+    'tn2',
+    new RequiredMetadataRule('type'),
+));
+
+$tenantRepository->add(new Tenant(
+    'tn3',
+    new MaximumDocumentSizeRule(1000),
+    new ProhibitedWordsRule('Contract', 'Signed', 'ADDENDUM'),
+    new RequiredMetadataRule('type'),
 ));
 
 $validator = new DocumentValidator($tenantRepository);
 
 $documents = [
     new Document('doc1', 'tn1', 'Signed agreement.', ['author' => 'Adrian', 'type' => 'contract']),
-    new Document('doc2', 'tn1', 'Addendum to signed agreement.'),
+    new Document('doc2', 'tn1', 'Test.', ['author' => 'Adrian']),
     new Document('doc3', 'tn2', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', ['type' => 'dummy']),
+    new Document('doc4', 'tn3', 'Addendum to the contract no z signed on xx.xx.yyyy.', ['type' => 'contract']),
+    new Document('doc5', 'tn1', 'Lorem ipsum dolor.'),
 ];
 
 echo "\nValidation\n";
