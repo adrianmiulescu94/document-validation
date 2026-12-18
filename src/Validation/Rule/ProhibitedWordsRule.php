@@ -29,7 +29,7 @@ final readonly class ProhibitedWordsRule implements ValidationRule
     {
         $prohibitedWordsFound = [];
         foreach ($this->words as $word) {
-            if (stripos($document->content, $word) !== false) {
+            if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $document->content)) {
                 $prohibitedWordsFound[] = $word;
             }
         }

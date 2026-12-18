@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DocumentValidation\Model;
 
 use DocumentValidation\Validation\Rule\ValidationRule;
+use InvalidArgumentException;
 
 final readonly class Tenant
 {
@@ -15,6 +16,10 @@ final readonly class Tenant
         public string $id,
         ValidationRule ...$validationRules,
     ) {
+        if (trim($id) === '') {
+            throw new InvalidArgumentException('Tenant id must not be blank.');
+        }
+
         $this->validationRules = $validationRules;
     }
 }
