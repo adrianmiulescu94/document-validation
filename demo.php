@@ -43,6 +43,15 @@ $documents = [
     new Document('doc5', 'tn1', 'Lorem ipsum dolor.'),
 ];
 
+echo "Rules per tenant\n";
+foreach ($tenantRepository->findAll() as $tenant) {
+    $ruleNames = array_map(
+        static fn (object $rule): string => new ReflectionClass($rule)->getShortName(),
+        $tenant->validationRules,
+    );
+    printf("  %s: %s\n", $tenant->id, implode(', ', $ruleNames));
+}
+
 echo "\nValidation\n";
 foreach ($documents as $document) {
     printf("  %s (%s): ", $document->id, $document->tenantId);

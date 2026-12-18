@@ -10,6 +10,7 @@ use LogicException;
 
 class InMemoryTenantRepository implements TenantRepositoryInterface
 {
+    /** @var array<string, Tenant> */
     private array $tenantsById = [];
 
     public function add(Tenant $tenant): void
@@ -27,5 +28,10 @@ class InMemoryTenantRepository implements TenantRepositoryInterface
     public function findById(string $tenantId): Tenant
     {
         return $this->tenantsById[$tenantId] ?? throw TenantDoesNotExistException::withId($tenantId);
+    }
+
+    public function findAll(): array
+    {
+        return $this->tenantsById;
     }
 }
